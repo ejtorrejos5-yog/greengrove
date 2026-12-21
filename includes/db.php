@@ -9,7 +9,8 @@ define('DB_PORT', getenv('DB_PORT') ?: '3306');
 define('DB_USER', getenv('DB_USER') ?: 'root');
 define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
 define('DB_NAME', getenv('DB_NAME') ?: 'greengrove');
-define('DB_SSL',  filter_var(getenv('DB_SSL') ?: 'false', FILTER_VALIDATE_BOOLEAN));
+define('DB_SSL',  filter_var(getenv('DB_SSL') ?: 'false', FILTER_VALIDATE_BOOLEAN)
+    || stripos(DB_HOST, 'tidbcloud.com') !== false);
 
 // Court operating settings
 define('OPEN_HOUR', 6);             // 6:00 AM  - earliest start time
@@ -31,8 +32,14 @@ function db(): PDO
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,
     ];
-    if (DB_SSL && defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
-        $opts[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+    if (DB_SSL) {
+        $ca = getenv('DB_SSL_CA') ?: '/etc/ssl/certs/ca-certificates.crt';
+        if (defined('PDO::MYSQL_ATTR_SSL_CA') && is_file($ca)) {
+            $opts[PDO::MYSQL_ATTR_SSL_CA] = $ca;
+        }
+        if (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
+            $opts[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+        }
     }
 
     $baseDsn = 'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';charset=utf8mb4';

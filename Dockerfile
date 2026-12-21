@@ -1,7 +1,9 @@
 FROM php:8.2-apache
 
-# Install PDO MySQL extension
-RUN docker-php-ext-install pdo_mysql
+# Install CA certificates (for TiDB Cloud TLS) and PDO MySQL extension
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && docker-php-ext-install pdo_mysql
 
 # Enable mod_rewrite
 RUN a2enmod rewrite
