@@ -106,6 +106,10 @@ function install_schema(PDO $pdo): void
         start_time TIME NOT NULL,
         end_time TIME NOT NULL,
         total DECIMAL(10,2) NOT NULL DEFAULT 0,
+        payment_method ENUM('gcash','cash') NOT NULL DEFAULT 'cash',
+        payment_status ENUM('unpaid','for_verification','paid') NOT NULL DEFAULT 'unpaid',
+        payment_ref VARCHAR(60) NULL,
+        payment_proof VARCHAR(255) NULL,
         notes TEXT,
         status ENUM('pending','confirmed','cancelled','completed') NOT NULL DEFAULT 'pending',
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -114,14 +118,19 @@ function install_schema(PDO $pdo): void
         FOREIGN KEY (court_id) REFERENCES courts(id)
     ) ENGINE=InnoDB");
 
-    // Auto-migrate payment columns for existing installations
+    // Auto-migrate payment columns one by one (compatible with both MySQL and TiDB)
     $cols = array_column($pdo->query('SHOW COLUMNS FROM reservations')->fetchAll(), 'Field');
     if (!in_array('payment_method', $cols, true)) {
-        $pdo->exec("ALTER TABLE reservations
-            ADD COLUMN payment_method ENUM('gcash','cash') NOT NULL DEFAULT 'cash' AFTER total,
-            ADD COLUMN payment_status ENUM('unpaid','for_verification','paid') NOT NULL DEFAULT 'unpaid' AFTER payment_method,
-            ADD COLUMN payment_ref VARCHAR(60) NULL AFTER payment_status,
-            ADD COLUMN payment_proof VARCHAR(255) NULL AFTER payment_ref");
+        $pdo->exec("ALTER TABLE reservations ADD COLUMN payment_method ENUM('gcash','cash') NOT NULL DEFAULT 'cash'");
+    }
+    if (!in_array('payment_status', $cols, true)) {
+        $pdo->exec("ALTER TABLE reservations ADD COLUMN payment_status ENUM('unpaid','for_verification','paid') NOT NULL DEFAULT 'unpaid'");
+    }
+    if (!in_array('payment_ref', $cols, true)) {
+        $pdo->exec("ALTER TABLE reservations ADD COLUMN payment_ref VARCHAR(60) NULL");
+    }
+    if (!in_array('payment_proof', $cols, true)) {
+        $pdo->exec("ALTER TABLE reservations ADD COLUMN payment_proof VARCHAR(255) NULL");
     }
 
     $pdo->exec("CREATE TABLE IF NOT EXISTS settings (
