@@ -3,13 +3,23 @@
 // Greengrove Pickleball - Settings, DB connection & auto-install
 // ---------------------------------------------------------------
 
+// Helper to read environment variables reliably across Apache/PHP configs
+function env_val(string $key, string $default = ''): string
+{
+    $v = getenv($key);
+    if ($v === false && isset($_ENV[$key]))    $v = $_ENV[$key];
+    if ($v === false && isset($_SERVER[$key])) $v = $_SERVER[$key];
+    if ($v === false || $v === null) return $default;
+    return trim((string)$v);
+}
+
 // MySQL credentials (uses Render/cloud env vars when deployed, falls back to XAMPP defaults locally)
-define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
-define('DB_PORT', getenv('DB_PORT') ?: '3306');
-define('DB_USER', getenv('DB_USER') ?: 'root');
-define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
-define('DB_NAME', getenv('DB_NAME') ?: 'greengrove');
-define('DB_SSL',  filter_var(getenv('DB_SSL') ?: 'false', FILTER_VALIDATE_BOOLEAN)
+define('DB_HOST', env_val('DB_HOST', '127.0.0.1'));
+define('DB_PORT', env_val('DB_PORT', '3306'));
+define('DB_USER', env_val('DB_USER', 'root'));
+define('DB_PASS', env_val('DB_PASS', ''));
+define('DB_NAME', env_val('DB_NAME', 'greengrove'));
+define('DB_SSL',  filter_var(env_val('DB_SSL', 'false'), FILTER_VALIDATE_BOOLEAN)
     || stripos(DB_HOST, 'tidbcloud.com') !== false);
 
 // Court operating settings
@@ -57,7 +67,9 @@ function db(): PDO
         install_schema($pdo);
     } catch (PDOException $ex) {
         http_response_code(500);
-        exit('<h2>Database connection failed</h2><p>Make sure MySQL is running (XAMPP locally, or set <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_USER</code>, <code>DB_PASS</code>, <code>DB_NAME</code> in your Render Environment Variables).</p><pre>'
+        exit('<h2>Database connection failed</h2><p>Attempting to connect to <code>'
+            . htmlspecialchars(DB_HOST . ':' . DB_PORT) . '</code> (database: <code>' . htmlspecialchars(DB_NAME) . '</code>).</p>'
+            . '<p>Make sure MySQL is running (XAMPP locally, or set <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_USER</code>, <code>DB_PASS</code>, <code>DB_NAME</code> in your Render Environment Variables for <strong>greengrove-1</strong>).</p><pre>'
             . htmlspecialchars($ex->getMessage()) . '</pre>');
     }
     return $pdo;
