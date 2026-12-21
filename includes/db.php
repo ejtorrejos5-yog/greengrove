@@ -13,14 +13,20 @@ function env_val(string $key, string $default = ''): string
     return trim((string)$v);
 }
 
-// MySQL credentials (uses Render/cloud env vars when deployed, falls back to XAMPP defaults locally)
-define('DB_HOST', env_val('DB_HOST', '127.0.0.1'));
-define('DB_PORT', env_val('DB_PORT', '3306'));
-define('DB_USER', env_val('DB_USER', 'root'));
-define('DB_PASS', env_val('DB_PASS', ''));
-define('DB_NAME', env_val('DB_NAME', 'greengrove'));
+// Support either a single DATABASE_URL (mysql://user:pass@host:port/dbname)
+// OR separate DB_HOST / DB_PORT / DB_USER / DB_PASS / DB_NAME env vars.
+$dbUrl = env_val('DATABASE_URL', '');
+$parsed = $dbUrl !== '' ? parse_url($dbUrl) : false;
+
+define('DB_HOST', env_val('DB_HOST', ($parsed['host'] ?? '') ?: '127.0.0.1'));
+define('DB_PORT', env_val('DB_PORT', isset($parsed['port']) ? (string)$parsed['port'] : '3306'));
+define('DB_USER', env_val('DB_USER', isset($parsed['user']) ? urldecode($parsed['user']) : 'root'));
+define('DB_PASS', env_val('DB_PASS', isset($parsed['pass']) ? urldecode($parsed['pass']) : ''));
+$urlDb = isset($parsed['path']) ? ltrim($parsed['path'], '/') : '';
+define('DB_NAME', env_val('DB_NAME', $urlDb !== '' ? $urlDb : 'greengrove'));
 define('DB_SSL',  filter_var(env_val('DB_SSL', 'false'), FILTER_VALIDATE_BOOLEAN)
-    || stripos(DB_HOST, 'tidbcloud.com') !== false);
+    || stripos(DB_HOST, 'tidbcloud.com') !== false
+    || stripos($dbUrl, 'ssl') !== false);
 
 // Court operating settings
 define('OPEN_HOUR', 6);             // 6:00 AM  - earliest start time
