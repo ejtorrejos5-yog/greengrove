@@ -3,11 +3,13 @@
 // Greengrove Pickleball - Settings, DB connection & auto-install
 // ---------------------------------------------------------------
 
-// MySQL credentials (XAMPP defaults)
-define('DB_HOST', '127.0.0.1');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'greengrove');
+// MySQL credentials (uses Render/cloud env vars when deployed, falls back to XAMPP defaults locally)
+define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
+define('DB_PORT', getenv('DB_PORT') ?: '3306');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
+define('DB_NAME', getenv('DB_NAME') ?: 'greengrove');
+define('DB_SSL',  filter_var(getenv('DB_SSL') ?: 'false', FILTER_VALIDATE_BOOLEAN));
 
 // Court operating settings
 define('OPEN_HOUR', 6);             // 6:00 AM  - earliest start time
@@ -29,21 +31,26 @@ function db(): PDO
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,
     ];
-    $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
+    if (DB_SSL && defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
+        $opts[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+    }
+
+    $baseDsn = 'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';charset=utf8mb4';
+    $dsn     = $baseDsn . ';dbname=' . DB_NAME;
 
     try {
         try {
             $pdo = new PDO($dsn, DB_USER, DB_PASS, $opts);
         } catch (PDOException $ex) {
-            // Database doesn't exist yet: create it on first run
-            $server = new PDO('mysql:host=' . DB_HOST . ';charset=utf8mb4', DB_USER, DB_PASS, $opts);
+            // Database doesn't exist yet (e.g. local XAMPP first run): create it
+            $server = new PDO($baseDsn, DB_USER, DB_PASS, $opts);
             $server->exec('CREATE DATABASE IF NOT EXISTS `' . DB_NAME . '` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
             $pdo = new PDO($dsn, DB_USER, DB_PASS, $opts);
         }
         install_schema($pdo);
     } catch (PDOException $ex) {
         http_response_code(500);
-        exit('<h2>Database connection failed</h2><p>Make sure MySQL is running in the XAMPP Control Panel and the credentials in <code>includes/db.php</code> are correct.</p><pre>'
+        exit('<h2>Database connection failed</h2><p>Make sure MySQL is running (XAMPP locally, or set <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_USER</code>, <code>DB_PASS</code>, <code>DB_NAME</code> in your Render Environment Variables).</p><pre>'
             . htmlspecialchars($ex->getMessage()) . '</pre>');
     }
     return $pdo;
