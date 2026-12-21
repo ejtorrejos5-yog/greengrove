@@ -1541,3 +1541,102 @@ html, body {
     background: var(--lime-400);
     color: var(--emerald-950);
 }
+
+/* ==========================================================================
+   Fluid Mobile Flex/Grid Safeguards (Zero Horizontal Overflow on Phones)
+   ========================================================================== */
+.booking-layout > *,
+.admin-layout > *,
+.courts-layout > *,
+.admin-main,
+.admin-content,
+.card,
+.hero,
+.table-wrap,
+.timeline-wrap,
+.date-strip {
+    min-width: 0;
+    max-width: 100%;
+}
+
+td, th, .summary, .gcash-info, .alert {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 920px) {
+    .sidebar {
+        width: min(270px, 82vw);
+    }
+}
+
+@media (max-width: 640px) {
+    /* Make customer slot grid more compact & readable on phones */
+    .slot-grid {
+        min-width: 440px;
+        border-spacing: 3px;
+    }
+    .slot-grid th {
+        padding: 7px 4px;
+        font-size: 0.78rem;
+    }
+    .slot-grid th small {
+        font-size: 0.66rem;
+    }
+    .slot-grid .time-col {
+        font-size: 0.7rem;
+        padding: 0 6px 0 2px;
+    }
+    .slot {
+        font-size: 0.72rem;
+        height: 42px;
+        padding: 3px 4px !important;
+    }
+    .court-live {
+        font-size: 0.62rem;
+        padding: 2px 6px;
+    }
+
+    /* Make admin timeline more compact on phones */
+    .timeline {
+        min-width: 520px;
+    }
+    .tl-head > div {
+        padding: 8px 5px;
+        font-size: 0.78rem;
+    }
+    .tl-hour-lbl {
+        font-size: 0.68rem;
+        padding: 4px 6px 0 0;
+    }
+
+    /* Compact hero, legend, and tables on small phones */
+    .hero-kicker {
+        font-size: 0.68rem;
+    }
+    .legend {
+        gap: 10px;
+        font-size: 0.74rem;
+    }
+    table {
+        font-size: 0.82rem;
+    }
+    th, td {
+        padding: 8px 7px;
+    }
+    .gcash-info > div {
+        flex-wrap: wrap;
+    }
+    .ref-box strong {
+        font-size: 1.45rem;
+    }
+    .mobile-bar {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    .mobile-title {
+        font-size: 0.92rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
