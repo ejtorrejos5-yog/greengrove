@@ -1640,3 +1640,86 @@ td, th, .summary, .gcash-info, .alert {
         text-overflow: ellipsis;
     }
 }
+
+/* ==========================================================================
+   Branded Greengrove Loading Splash Animation
+   ========================================================================== */
+.gg-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(120% 120% at 50% 20%, #0f5132 0%, #062c1e 70%);
+    transition: opacity 280ms var(--ease), visibility 280ms var(--ease);
+}
+.gg-loader.gg-loader-admin {
+    background: radial-gradient(120% 120% at 50% 20%, #1e293b 0%, #0f172a 70%);
+}
+.gg-loader.done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.gg-loader-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+.gg-loader-ring {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.gg-loader-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid rgba(163, 230, 53, 0.2);
+    border-top-color: var(--lime-400);
+    animation: gg-spin 0.9s linear infinite;
+}
+.gg-loader-ring img {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.gg-loader-text {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    color: #fff;
+}
+.gg-loader-bar {
+    width: 140px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+.gg-loader-bar span {
+    display: block;
+    width: 45%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--lime-400), var(--emerald-500));
+    animation: gg-slide 1.1s ease-in-out infinite;
+}
+@keyframes gg-spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes gg-slide {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(260%); }
+}

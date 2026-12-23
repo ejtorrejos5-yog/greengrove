@@ -35,6 +35,15 @@ function admin_header(string $title, string $active = 'board'): void
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="<?= $loggedIn ? 'admin-body' : '' ?>">
+<div class="gg-loader gg-loader-admin" id="ggLoader" aria-hidden="true">
+    <div class="gg-loader-inner">
+        <div class="gg-loader-ring">
+            <img src="../assets/logo.jpg" alt="Greengrove Admin">
+        </div>
+        <div class="gg-loader-text">Greengrove Admin</div>
+        <div class="gg-loader-bar"><span></span></div>
+    </div>
+</div>
 <?php if ($loggedIn): ?>
 <div class="admin-shell">
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -114,10 +123,23 @@ function admin_footer(): void
     const toggle = (open) => { sb.classList.toggle('open', open); bg.classList.toggle('open', open); };
     if (btn) btn.addEventListener('click', () => toggle(!sb.classList.contains('open')));
     if (bg) bg.addEventListener('click', () => toggle(false));
+
+    const loader = document.getElementById('ggLoader');
+    const hideLoader = () => { if (loader) loader.classList.add('done'); };
+    window.addEventListener('load', () => setTimeout(hideLoader, 180));
+    setTimeout(hideLoader, 1800);
 })();
 </script>
 <?php else: ?>
 </main>
+<script>
+(function () {
+    const loader = document.getElementById('ggLoader');
+    const hideLoader = () => { if (loader) loader.classList.add('done'); };
+    window.addEventListener('load', () => setTimeout(hideLoader, 180));
+    setTimeout(hideLoader, 1800);
+})();
+</script>
 <?php endif; ?>
 </body>
 </html>

@@ -206,6 +206,15 @@ function page_header(string $title, string $active = 'book'): void
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div class="gg-loader" id="ggLoader" aria-hidden="true">
+    <div class="gg-loader-inner">
+        <div class="gg-loader-ring">
+            <img src="assets/logo.jpg" alt="Greengrove Pickleball Club">
+        </div>
+        <div class="gg-loader-text">Greengrove Pickleball</div>
+        <div class="gg-loader-bar"><span></span></div>
+    </div>
+</div>
 <div class="admin-shell">
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
     <aside class="sidebar sidebar-customer" id="siteSidebar">
@@ -269,6 +278,11 @@ function page_footer(): void
     const toggle = (open) => { sb.classList.toggle('open', open); bg.classList.toggle('open', open); };
     if (btn) btn.addEventListener('click', () => toggle(!sb.classList.contains('open')));
     if (bg) bg.addEventListener('click', () => toggle(false));
+
+    const loader = document.getElementById('ggLoader');
+    const hideLoader = () => { if (loader) loader.classList.add('done'); };
+    window.addEventListener('load', () => setTimeout(hideLoader, 180));
+    setTimeout(hideLoader, 1800);
 })();
 </script>
 </body>

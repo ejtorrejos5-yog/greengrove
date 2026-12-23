@@ -1,0 +1,15 @@
+name: Keep Render Awake
+
+on:
+  schedule:
+    # Ping every 10 minutes so Render Free tier stays warm
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Greengrove health endpoint
+        run: |
+          curl -fsS --max-time 60 https://greengrove-1.onrender.com/health.php || true
