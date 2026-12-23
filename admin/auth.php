@@ -32,13 +32,13 @@ function admin_header(string $title, string $active = 'board'): void
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="../assets/style.css?v=<?= @filemtime(__DIR__ . '/../assets/style.css') ?: 1 ?>">
 </head>
 <body class="<?= $loggedIn ? 'admin-body' : '' ?>">
-<div class="gg-loader gg-loader-admin" id="ggLoader" aria-hidden="true">
+<div class="gg-loader gg-loader-admin" id="ggLoader" aria-hidden="true" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#0f172a">
     <div class="gg-loader-inner">
         <div class="gg-loader-ring">
-            <img src="../assets/logo.jpg" alt="Greengrove Admin">
+            <img src="../assets/logo.jpg" alt="Greengrove Admin" width="74" height="74" style="width:74px;height:74px;border-radius:50%;object-fit:cover">
         </div>
         <div class="gg-loader-text">Greengrove Admin</div>
         <div class="gg-loader-bar"><span></span></div>
@@ -125,7 +125,14 @@ function admin_footer(): void
     if (bg) bg.addEventListener('click', () => toggle(false));
 
     const loader = document.getElementById('ggLoader');
-    const hideLoader = () => { if (loader) loader.classList.add('done'); };
+    const hideLoader = () => {
+        if (!loader || loader.dataset.hidden) return;
+        loader.dataset.hidden = '1';
+        loader.classList.add('done');
+        loader.style.opacity = '0';
+        loader.style.pointerEvents = 'none';
+        setTimeout(() => { loader.style.display = 'none'; }, 320);
+    };
     window.addEventListener('load', () => setTimeout(hideLoader, 180));
     setTimeout(hideLoader, 1800);
 })();
@@ -135,7 +142,14 @@ function admin_footer(): void
 <script>
 (function () {
     const loader = document.getElementById('ggLoader');
-    const hideLoader = () => { if (loader) loader.classList.add('done'); };
+    const hideLoader = () => {
+        if (!loader || loader.dataset.hidden) return;
+        loader.dataset.hidden = '1';
+        loader.classList.add('done');
+        loader.style.opacity = '0';
+        loader.style.pointerEvents = 'none';
+        setTimeout(() => { loader.style.display = 'none'; }, 320);
+    };
     window.addEventListener('load', () => setTimeout(hideLoader, 180));
     setTimeout(hideLoader, 1800);
 })();

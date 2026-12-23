@@ -187,5 +187,5 @@ window.GG = {
     preselect: <?= json_encode($old['court_id'] ? ['court' => (int)$old['court_id'], 'start' => $old['start'], 'end' => $old['end']] : null) ?>
 };
 </script>
-<script src="assets/slots.js"></script>
+<script src="assets/slots.js?v=<?= @filemtime(__DIR__ . '/assets/slots.js') ?: 1 ?>"></script>
 <?php page_footer(); ?>

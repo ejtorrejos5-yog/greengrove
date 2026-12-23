@@ -106,5 +106,5 @@ window.ADMIN = {
     ], $courts)) ?>
 };
 </script>
-<script src="../assets/admin-board.js"></script>
+<script src="../assets/admin-board.js?v=<?= @filemtime(__DIR__ . '/../assets/admin-board.js') ?: 1 ?>"></script>
 <?php admin_footer(); ?>
