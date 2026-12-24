@@ -62,8 +62,15 @@ admin_header('Court Schedule', 'board');
             <div class="timeline-wrap">
                 <div class="timeline" id="board"></div>
             </div>
-            <div class="legend" style="margin-top:14px">
-                <span style="color:var(--text-muted)">Dashed = pending (needs confirmation) · Faded = completed · Red line = current time · Click any booking to manage</span>
+            <div class="state-legend">
+                <span class="s-pending">Pending</span>
+                <span class="s-verify">GCash to verify</span>
+                <span class="s-confirmed">Confirmed (unpaid)</span>
+                <span class="s-paid">Paid</span>
+                <span class="s-done">Done</span>
+            </div>
+            <div class="legend" style="margin-top:8px">
+                <span style="color:var(--text-muted)">Red line = current time · Click any booking to manage</span>
             </div>
         </div>
 

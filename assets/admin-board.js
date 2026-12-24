@@ -113,7 +113,15 @@
                 const top = ((s - cfg.openMin) / 60) * HOUR_PX;
                 const height = Math.max(24, ((e - s) / 60) * HOUR_PX - 3);
                 const compact = height < 44;
-                html += '<div class="tl-ev ' + esc(r.status) + '" data-id="' + r.id + '" style="top:' + top + 'px;height:' + height + 'px;background-color:' + esc(r.color) + '" title="' + esc(r.player_name + ' · ' + niceT(r.start_time) + ' – ' + niceT(r.end_time)) + '">' +
+                const pay = r.payment_status || 'unpaid';
+                let tag = '';
+                let stateCls = '';
+                if (r.status === 'completed') { tag = 'DONE'; stateCls = 'st-done'; }
+                else if (pay === 'paid') { tag = '\u2713 PAID'; stateCls = 'st-paid'; }
+                else if (r.status === 'confirmed') { tag = 'CONFIRMED'; stateCls = 'st-confirmed'; }
+                else if (pay === 'for_verification') { tag = 'VERIFY GCASH'; stateCls = 'st-verify'; }
+                else { tag = 'PENDING'; stateCls = 'st-pending'; }
+                html += '<div class="tl-ev ' + esc(r.status) + ' ' + stateCls + '" data-tag="' + esc(tag) + '" data-id="' + r.id + '" style="top:' + top + 'px;height:' + height + 'px;background-color:' + esc(r.color) + '" title="' + esc(r.player_name + ' · ' + niceT(r.start_time) + ' – ' + niceT(r.end_time)) + '">' +
                     '<strong>' + esc(r.player_name) + (compact ? ' · ' + niceT(r.start_time) : '') + '</strong>' +
                     (compact ? '' : niceT(r.start_time) + ' – ' + niceT(r.end_time) + '<br>' + esc(r.players) + ' players · ' + esc(r.status)) +
                     '</div>';
@@ -216,8 +224,8 @@
         ].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('');
 
         const actions = {
-            pending: [['Confirm', 'confirmed', 'btn'], ['Cancel', 'cancelled', 'btn btn-red']],
-            confirmed: [['Mark Completed', 'completed', 'btn btn-blue'], ['Cancel', 'cancelled', 'btn btn-red']],
+            pending: [['Confirm Booking', 'confirmed', 'btn btn-blue'], ['Cancel', 'cancelled', 'btn btn-red']],
+            confirmed: [['Mark Completed', 'completed', 'btn btn-slate'], ['Cancel', 'cancelled', 'btn btn-red']],
             completed: [['Reopen as Confirmed', 'confirmed', 'btn btn-outline']],
             cancelled: [['Reopen as Pending', 'pending', 'btn btn-outline']],
         }[r.status] || [];
@@ -226,7 +234,7 @@
         box.innerHTML = '';
         if (r.payment_status !== 'paid' && r.status !== 'cancelled') {
             const pBtn = document.createElement('button');
-            pBtn.className = 'btn btn-blue';
+            pBtn.className = 'btn btn-paid';
             pBtn.textContent = r.payment_method === 'gcash' ? 'Verify & Mark Paid' : 'Mark Paid';
             pBtn.onclick = () => updateReservation(r, { payment_status: 'paid', ...(r.status === 'pending' ? { status: 'confirmed' } : {}) }, pBtn);
             box.appendChild(pBtn);

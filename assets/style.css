@@ -1723,3 +1723,69 @@ td, th, .summary, .gcash-info, .alert {
     0%   { transform: translateX(-100%); }
     100% { transform: translateX(260%); }
 }
+
+/* ==========================================================================
+   Admin booking state colors: Pending / Confirmed / Paid / Done
+   ========================================================================== */
+.tl-ev { padding-top: 20px; }
+.tl-ev::after {
+    content: attr(data-tag);
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 1px 6px;
+    border-radius: 999px;
+    color: #fff;
+    line-height: 1.5;
+}
+.tl-ev.st-pending::after   { background: #d97706; }
+.tl-ev.st-verify::after    { background: #7c3aed; }
+.tl-ev.st-confirmed::after { background: #2563eb; }
+.tl-ev.st-paid::after      { background: #16a34a; }
+.tl-ev.st-done::after      { background: #475569; }
+
+.tl-ev.st-confirmed {
+    outline: 3px solid #2563eb;
+    outline-offset: -3px;
+}
+.tl-ev.st-paid {
+    outline: 3px solid #4ade80;
+    outline-offset: -3px;
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.35), 0 2px 6px rgba(15, 23, 42, 0.16);
+}
+.tl-ev.st-verify {
+    outline: 3px dashed #7c3aed;
+    outline-offset: -3px;
+}
+
+.btn-paid { background: #16a34a; }
+.btn-paid:hover { background: #15803d; color: #fff; }
+.btn-slate { background: #475569; }
+.btn-slate:hover { background: #334155; color: #fff; }
+
+.state-legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--slate-600);
+}
+.state-legend span::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: -1px;
+}
+.state-legend .s-pending::before   { background: #d97706; }
+.state-legend .s-verify::before    { background: #7c3aed; }
+.state-legend .s-confirmed::before { background: #2563eb; }
+.state-legend .s-paid::before      { background: #16a34a; }
+.state-legend .s-done::before      { background: #475569; }
