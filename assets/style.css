@@ -1789,3 +1789,79 @@ td, th, .summary, .gcash-info, .alert {
 .state-legend .s-confirmed::before { background: #2563eb; }
 .state-legend .s-paid::before      { background: #16a34a; }
 .state-legend .s-done::before      { background: #475569; }
+
+/* ==========================================================================
+   Mobile Card Layout for Admin Tables (Reservations & Courts)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .resp-table,
+    .resp-table tbody,
+    .resp-table tr,
+    .resp-table td {
+        display: block;
+        width: 100%;
+    }
+    .resp-table thead {
+        display: none;
+    }
+    .resp-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .resp-table tbody tr {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        background: var(--surface-subtle);
+    }
+    .resp-table tbody tr.empty-row {
+        border-style: dashed;
+        background: transparent;
+        padding: 18px 12px;
+    }
+    .resp-table tbody tr.empty-row td {
+        display: block;
+        border: none;
+        padding: 0;
+        text-align: center;
+    }
+    .resp-table tbody tr:not(.empty-row) td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+        text-align: right;
+    }
+    .resp-table tbody tr:not(.empty-row) td::before {
+        content: attr(data-label);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--slate-500);
+        text-align: left;
+        flex-shrink: 0;
+        padding-top: 2px;
+    }
+    .resp-table tbody tr:not(.empty-row) td.td-act {
+        border-bottom: none;
+        padding: 10px 0 2px;
+        justify-content: stretch;
+    }
+    .resp-table tbody tr:not(.empty-row) td.td-act::before {
+        display: none;
+    }
+    .resp-table tbody tr:not(.empty-row) td.td-act > .btn,
+    .resp-table tbody tr:not(.empty-row) td.td-act .inline-actions {
+        width: 100%;
+    }
+    .resp-table tbody tr:not(.empty-row) td.td-act .inline-actions > * {
+        flex: 1;
+    }
+    .resp-table tbody tr:not(.empty-row) td.td-act .inline-actions .btn {
+        width: 100%;
+    }
+}

@@ -80,7 +80,7 @@ admin_header('Court Schedule', 'board');
                 <label style="font-size:.88rem"><input type="checkbox" id="showCancelled"> Show cancelled</label>
             </div>
             <div class="table-wrap">
-                <table>
+                <table class="resp-table">
                     <thead>
                     <tr><th>Time</th><th>Court</th><th>Player</th><th>Total</th><th>Payment</th><th>Status</th><th>Ref</th><th></th></tr>
                     </thead>

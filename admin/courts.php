@@ -116,7 +116,7 @@ admin_header('Manage Courts', 'courts');
     <div class="card">
         <h3>Active Courts (<?= count($courts) ?>)</h3>
         <div class="table-wrap">
-            <table>
+            <table class="resp-table">
                 <thead>
                 <tr>
                     <th>Court</th>
@@ -129,17 +129,19 @@ admin_header('Manage Courts', 'courts');
                 <tbody>
                 <?php foreach ($courts as $c): ?>
                     <tr>
-                        <td>
-                            <span class="court-swatch" style="background:<?= e($c['color']) ?>"></span>
-                            <strong><?= e($c['name']) ?></strong>
-                            <?php if ($c['description']): ?>
-                                <br><small style="color:var(--text-muted)"><?= e($c['description']) ?></small>
-                            <?php endif; ?>
+                        <td data-label="Court">
+                            <span>
+                                <span class="court-swatch" style="background:<?= e($c['color']) ?>"></span>
+                                <strong><?= e($c['name']) ?></strong>
+                                <?php if ($c['description']): ?>
+                                    <br><small style="color:var(--text-muted)"><?= e($c['description']) ?></small>
+                                <?php endif; ?>
+                            </span>
                         </td>
-                        <td><?= e($c['surface']) ?></td>
-                        <td class="num" style="font-weight:700;color:var(--brand-dark)"><?= peso($c['price_per_hour']) ?></td>
-                        <td class="num"><?= (int)$c['upcoming'] ?></td>
-                        <td>
+                        <td data-label="Type"><?= e($c['surface']) ?></td>
+                        <td data-label="Rate / Hour" class="num" style="font-weight:700;color:var(--brand-dark)"><?= peso($c['price_per_hour']) ?></td>
+                        <td data-label="Upcoming" class="num"><?= (int)$c['upcoming'] ?></td>
+                        <td class="td-act">
                             <div class="inline-actions">
                                 <button type="button" class="btn btn-outline btn-sm edit-court-btn"
                                     data-court='<?= e(json_encode([

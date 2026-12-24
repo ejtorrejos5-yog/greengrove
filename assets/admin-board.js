@@ -148,7 +148,7 @@
         const list = reservations.filter((r) => showCancelled.checked || r.status !== 'cancelled');
         document.getElementById('listTitle').textContent = 'Reservations · ' + niceDate(date) + ' (' + list.length + ')';
         if (!list.length) {
-            rowsEl.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:24px">No reservations for this day.</td></tr>';
+            rowsEl.innerHTML = '<tr class="empty-row"><td colspan="8" style="text-align:center;color:var(--text-muted);padding:24px">No reservations for this day.</td></tr>';
             return;
         }
         rowsEl.innerHTML = '';
@@ -156,14 +156,14 @@
             const method = r.payment_method === 'gcash' ? 'GCash' : 'Cash';
             const tr = document.createElement('tr');
             tr.innerHTML =
-                '<td style="white-space:nowrap;font-weight:600">' + niceT(r.start_time) + ' – ' + niceT(r.end_time) + '</td>' +
-                '<td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:' + esc(r.color) + ';margin-right:4px"></i>' + esc(r.court_name) + '</td>' +
-                '<td><strong>' + esc(r.player_name) + '</strong><br><small style="color:var(--text-muted)">' + esc(r.phone) + '</small></td>' +
-                '<td class="num" style="font-weight:600">' + peso(r.total) + '</td>' +
-                '<td><small style="font-weight:600">' + method + '</small><br>' + payBadge(r.payment_status) + '</td>' +
-                '<td>' + badge(r.status) + '</td>' +
-                '<td><small style="color:var(--text-muted)">' + esc(r.reference) + '</small></td>' +
-                '<td><button class="btn btn-outline btn-sm">Manage</button></td>';
+                '<td data-label="Time" style="white-space:nowrap;font-weight:600">' + niceT(r.start_time) + ' – ' + niceT(r.end_time) + '</td>' +
+                '<td data-label="Court"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:' + esc(r.color) + ';margin-right:4px"></i>' + esc(r.court_name) + '</td>' +
+                '<td data-label="Player"><span><strong>' + esc(r.player_name) + '</strong><br><small style="color:var(--text-muted)">' + esc(r.phone) + '</small></span></td>' +
+                '<td data-label="Total" class="num" style="font-weight:600">' + peso(r.total) + '</td>' +
+                '<td data-label="Payment"><span><small style="font-weight:600">' + method + '</small> ' + payBadge(r.payment_status) + '</span></td>' +
+                '<td data-label="Status">' + badge(r.status) + '</td>' +
+                '<td data-label="Ref"><small style="color:var(--text-muted)">' + esc(r.reference) + '</small></td>' +
+                '<td class="td-act"><button class="btn btn-outline btn-sm">Manage</button></td>';
             tr.querySelector('button').onclick = () => openModal(r);
             rowsEl.appendChild(tr);
         });
