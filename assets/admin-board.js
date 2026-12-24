@@ -123,7 +123,7 @@
                 else { tag = 'PENDING'; stateCls = 'st-pending'; }
                 html += '<div class="tl-ev ' + esc(r.status) + ' ' + stateCls + '" data-tag="' + esc(tag) + '" data-id="' + r.id + '" style="top:' + top + 'px;height:' + height + 'px;background-color:' + esc(r.color) + '" title="' + esc(r.player_name + ' · ' + niceT(r.start_time) + ' – ' + niceT(r.end_time)) + '">' +
                     '<strong>' + esc(r.player_name) + (compact ? ' · ' + niceT(r.start_time) : '') + '</strong>' +
-                    (compact ? '' : niceT(r.start_time) + ' – ' + niceT(r.end_time) + '<br>' + esc(r.players) + ' players · ' + esc(r.status)) +
+                    (compact ? '' : niceT(r.start_time) + ' – ' + niceT(r.end_time) + '<br>' + esc(r.status)) +
                     '</div>';
             });
             html += '</div>';
@@ -148,7 +148,7 @@
         const list = reservations.filter((r) => showCancelled.checked || r.status !== 'cancelled');
         document.getElementById('listTitle').textContent = 'Reservations · ' + niceDate(date) + ' (' + list.length + ')';
         if (!list.length) {
-            rowsEl.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:24px">No reservations for this day.</td></tr>';
+            rowsEl.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:24px">No reservations for this day.</td></tr>';
             return;
         }
         rowsEl.innerHTML = '';
@@ -159,7 +159,6 @@
                 '<td style="white-space:nowrap;font-weight:600">' + niceT(r.start_time) + ' – ' + niceT(r.end_time) + '</td>' +
                 '<td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:' + esc(r.color) + ';margin-right:4px"></i>' + esc(r.court_name) + '</td>' +
                 '<td><strong>' + esc(r.player_name) + '</strong><br><small style="color:var(--text-muted)">' + esc(r.phone) + '</small></td>' +
-                '<td>' + esc(r.players) + '</td>' +
                 '<td class="num" style="font-weight:600">' + peso(r.total) + '</td>' +
                 '<td><small style="font-weight:600">' + method + '</small><br>' + payBadge(r.payment_status) + '</td>' +
                 '<td>' + badge(r.status) + '</td>' +
@@ -214,7 +213,6 @@
             ['Court', esc(r.court_name)],
             ['Date', esc(niceDate(r.play_date))],
             ['Time', niceT(r.start_time) + ' – ' + niceT(r.end_time)],
-            ['Players', esc(r.players)],
             ['Total', peso(r.total)],
             ['Payment', (r.payment_method === 'gcash' ? 'GCash' : 'Cash at Court') + ' ' + payBadge(r.payment_status)],
             ...(r.payment_ref ? [['GCash Ref', '<strong>' + esc(r.payment_ref) + '</strong>']] : []),

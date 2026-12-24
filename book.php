@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 csrf_check();
 
 $in = [];
-foreach (['date', 'court_id', 'start', 'end', 'player_name', 'email', 'phone', 'players', 'notes', 'payment_method', 'payment_ref'] as $k) {
+foreach (['date', 'court_id', 'start', 'end', 'player_name', 'email', 'phone', 'notes', 'payment_method', 'payment_ref'] as $k) {
     $in[$k] = trim((string)($_POST[$k] ?? ''));
 }
 if (!in_array($in['payment_method'], ['gcash', 'cash'], true)) {
@@ -26,8 +26,7 @@ if ($endM === 0 && $startM !== null && $startM > 0) $endM = 24 * 60; // "00:00" 
 if ($in['player_name'] === '') $errors[] = 'Full name is required.';
 if (!filter_var($in['email'], FILTER_VALIDATE_EMAIL)) $errors[] = 'A valid email is required.';
 if (!preg_match('/^[0-9+\-\s()]{7,20}$/', $in['phone'])) $errors[] = 'A valid phone number is required.';
-$players = (int)$in['players'];
-if ($players < 1 || $players > MAX_PLAYERS) $errors[] = 'Number of players must be 1 to ' . MAX_PLAYERS . '.';
+$players = 4; // no longer asked; DB column keeps a default value
 
 if ($in['payment_method'] === 'gcash') {
     if ($in['payment_ref'] === '' || strlen($in['payment_ref']) < 6) {

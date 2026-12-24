@@ -22,7 +22,6 @@ if (!$b): ?>
             <tr><th>Court</th><td><?= e($b['court_name']) ?> (<?= e($b['surface']) ?>)</td></tr>
             <tr><th>Date</th><td><?= e(nice_date($b['play_date'])) ?></td></tr>
             <tr><th>Time</th><td><?= e(nice_time($b['start_time'])) ?> – <?= e(nice_time($b['end_time'])) ?></td></tr>
-            <tr><th>Players</th><td><?= (int)$b['players'] ?></td></tr>
             <tr><th>Total</th><td><strong><?= peso($b['total']) ?></strong></td></tr>
             <tr><th>Payment</th><td><?= $b['payment_method'] === 'gcash' ? 'GCash' : 'Cash at Court' ?> <?= payment_badge($b['payment_status'] ?? 'unpaid') ?><?php if (!empty($b['payment_ref'])): ?><br><small style="color:var(--text-muted)">Ref: <?= e($b['payment_ref']) ?></small><?php endif; ?></td></tr>
             <tr><th>Status</th><td><?= status_badge($b['status']) ?></td></tr>

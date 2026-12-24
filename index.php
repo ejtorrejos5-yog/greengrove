@@ -102,11 +102,8 @@ page_header('Book a Court');
                 <label>Email
                     <input type="email" name="email" maxlength="120" value="<?= e($old['email']) ?>" required>
                 </label>
-                <label>Phone
+                <label class="full">Phone
                     <input type="tel" name="phone" maxlength="20" placeholder="09XX XXX XXXX" value="<?= e($old['phone']) ?>" required>
-                </label>
-                <label>No. of players
-                    <input type="number" name="players" min="1" max="<?= MAX_PLAYERS ?>" value="<?= (int)$old['players'] ?>" required>
                 </label>
                 <label class="full">Notes (optional)
                     <textarea name="notes" maxlength="500" placeholder="e.g. paddle rental, open play"><?= e($old['notes']) ?></textarea>

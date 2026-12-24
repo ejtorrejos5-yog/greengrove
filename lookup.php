@@ -61,7 +61,7 @@ page_header('My Booking', 'lookup');
                     <?= status_badge($b['status']) ?>
                 </div>
                 <table>
-                    <tr><th style="width:120px">Player</th><td><?= e($b['player_name']) ?> (<?= (int)$b['players'] ?> players)</td></tr>
+                    <tr><th style="width:120px">Player</th><td><?= e($b['player_name']) ?></td></tr>
                     <tr><th>Date</th><td><?= e(nice_date($b['play_date'])) ?></td></tr>
                     <tr><th>Time</th><td><strong><?= e(nice_time($b['start_time'])) ?> – <?= e(nice_time($b['end_time'])) ?></strong></td></tr>
                     <tr><th>Total</th><td class="num"><strong><?= peso($b['total']) ?></strong></td></tr>
